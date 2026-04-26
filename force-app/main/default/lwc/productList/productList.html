@@ -1,15 +1,32 @@
 <template>
     <lightning-card title="Store Products">
-        <template if:true={products}>
+        <lightning-input 
+            type="search"
+            label="Search Products"
+            placeholder="Search by name..."
+            onchange={handleSearch}>
+        </lightning-input>
+        <lightning-combobox 
+            label="Sort By"
+            value={sortBy}
+            options={sortOptions}
+            onchange={handleSortChange}>
+        </lightning-combobox>            
+        <lightning-combobox 
+            label="Filter by Category"
+            value={selectedCategory}
+            options={categoryOptions}
+            onchange={handleCategoryChange}>
+        </lightning-combobox>
+
+        <template if:true={filteredProducts}>
             <div class="slds-grid slds-wrap">
-                <template for:each={products} for:item="product">
+                <template for:each={filteredProducts} for:item="product">
                     <div key={product.Id} class="slds-col slds-size_1-of-3 slds-p-around_small">
                         <div class="slds-box">
 
-                            <!--  Image -->
                             <img src={product.Image_URL__c} class="product-image" />
 
-                            <!--  Details -->
                             <p><strong>{product.Name}</strong></p>
                             <p>Price: ₹{product.Price__c}</p>
                             <p>{product.Description__c}</p>
@@ -24,5 +41,6 @@
         <template if:true={error}>
             <p>Error loading products</p>
         </template>
+
     </lightning-card>
 </template>
