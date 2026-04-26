@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Store Products">
+        <template if:true={products}>
+            <div class="slds-grid slds-wrap">
+                <template for:each={products} for:item="product">
+                    <div key={product.Id} class="slds-col slds-size_1-of-3 slds-p-around_small">
+                        <div class="slds-box">
+
+                            <!--  Image -->
+                            <img src={product.Image_URL__c} class="product-image" />
+
+                            <!--  Details -->
+                            <p><strong>{product.Name}</strong></p>
+                            <p>Price: ₹{product.Price__c}</p>
+                            <p>{product.Description__c}</p>
+                            <p>Stock: {product.Stock_Quantity__c}</p>
+
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <p>Error loading products</p>
+        </template>
+    </lightning-card>
+</template>
