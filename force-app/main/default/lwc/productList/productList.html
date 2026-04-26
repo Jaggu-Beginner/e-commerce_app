@@ -1,24 +1,15 @@
 <template>
     <lightning-card title="Store Products">
-        <lightning-input 
-            type="search"
-            label="Search Products"
-            placeholder="Search by name..."
-            onchange={handleSearch}>
-        </lightning-input>
-        <lightning-combobox 
-            label="Sort By"
-            value={sortBy}
-            options={sortOptions}
-            onchange={handleSortChange}>
-        </lightning-combobox>            
-        <lightning-combobox 
-            label="Filter by Category"
-            value={selectedCategory}
-            options={categoryOptions}
-            onchange={handleCategoryChange}>
-        </lightning-combobox>
+        <div class="filters-container">
+            <lightning-input type="search" placeholder="Search products..." onchange={handleSearch}>
+            </lightning-input>
 
+            <lightning-combobox value={sortBy} options={sortOptions} onchange={handleSortChange}>
+            </lightning-combobox>
+
+            <lightning-combobox value={selectedCategory} options={categoryOptions} onchange={handleCategoryChange}>
+            </lightning-combobox>
+        </div>
         <template if:true={filteredProducts}>
             <div class="slds-grid slds-wrap">
                 <template for:each={filteredProducts} for:item="product">

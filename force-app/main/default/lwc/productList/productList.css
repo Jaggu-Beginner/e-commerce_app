@@ -10,3 +10,21 @@ p {
   line-height: 1.6;
   font-family: 'Arial', sans-serif;
 }
+.filters-container {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    padding: 1rem;              
+    box-sizing: border-box;     
+}
+
+.filters-container lightning-input {
+    flex: 2;
+    min-width: 0;              
+}
+
+.filters-container lightning-combobox {
+    flex: 1;
+    min-width: 0;              
+}
